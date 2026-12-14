@@ -88,7 +88,10 @@ public class ScreenRecordService extends Service {
         switch (intent.getAction()) {
             case ACTION_PREPARE:
                 createNotificationChannel();
-                startForeground(NOTIF_ID, buildNotification("Подготовка к записи..."));
+                int fgType = Build.VERSION.SDK_INT >= 29
+                    ? ServiceInfo.FOREGROUND_SERVICE_TYPE_MEDIA_PROJECTION
+                    : 0;
+                ServiceCompat.startForeground(this, NOTIF_ID, buildNotification("Подготовка к записи..."), fgType);
                 int code = intent.getIntExtra(EXTRA_RESULT_CODE, Activity.RESULT_CANCELED);
                 Intent data = Build.VERSION.SDK_INT >= 33
                     ? intent.getParcelableExtra(EXTRA_DATA, Intent.class)
@@ -96,6 +99,16 @@ public class ScreenRecordService extends Service {
                 if (data != null) {
                     MediaProjectionManager mgr = (MediaProjectionManager) getSystemService(Context.MEDIA_PROJECTION_SERVICE);
                     mediaProjection = mgr.getMediaProjection(code, data);
+                    if (mediaProjection != null) {
+                        mediaProjection.registerCallback(new MediaProjection.Callback() {
+                            @Override
+                            public void onStop() {
+                                if (isRecording.get()) {
+                                    stopCaptureAndSave();
+                                }
+                            }
+                        }, new Handler(Looper.getMainLooper()));
+                    }
                 }
                 break;
             case ACTION_BEGIN_CAPTURE:
@@ -176,6 +189,9 @@ public class ScreenRecordService extends Service {
                 audioThread.start();
             }
         } catch (Exception e) {
+            new Handler(Looper.getMainLooper()).post(() ->
+                Toast.makeText(this, "Ошибка запуска записи: " + e.getMessage(), Toast.LENGTH_LONG).show()
+            );
             stopCaptureAndSave();
         }
     }
@@ -381,7 +397,7 @@ public class ScreenRecordService extends Service {
                 saved ? "Видео сохранено в Галерею!" : "Не удалось сохранить видео",
                 Toast.LENGTH_LONG
             ).show();
-            sendBroadcast(new Intent(FloatingControlService.ACTION_RECORDING_STOPPED).setPackage(getPackageName()));
+            startService(new Intent(this, FloatingControlService.class).setAction(FloatingControlService.ACTION_RECORDING_STOPPED));
         });
         stopForeground(STOP_FOREGROUND_REMOVE);
         stopSelf();

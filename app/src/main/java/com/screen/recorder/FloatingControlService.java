@@ -24,7 +24,9 @@ import android.view.WindowManager;
 import android.widget.FrameLayout;
 import android.widget.LinearLayout;
 import android.widget.TextView;
+import android.content.pm.ServiceInfo;
 import androidx.core.app.NotificationCompat;
+import androidx.core.app.ServiceCompat;
 import androidx.core.content.ContextCompat;
 
 public class FloatingControlService extends Service implements SensorEventListener {
@@ -120,6 +122,22 @@ public class FloatingControlService extends Service implements SensorEventListen
                 sensorManager.registerListener(this, accel, SensorManager.SENSOR_DELAY_UI);
             }
         }
+    }
+
+    @Override
+    public int onStartCommand(Intent intent, int flags, int startId) {
+        if (intent != null && intent.getAction() != null) {
+            switch (intent.getAction()) {
+                case ACTION_START_COUNTDOWN:
+                    startCountdown();
+                    break;
+                case ACTION_CANCEL_COUNTDOWN:
+                case ACTION_RECORDING_STOPPED:
+                    resetToIdleUi();
+                    break;
+            }
+        }
+        return START_NOT_STICKY;
     }
 
     private void setupDragAndClicks() {

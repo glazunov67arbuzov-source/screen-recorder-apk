@@ -1,0 +1,149 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#0B0D14"
+    android:fillViewport="true">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="20dp">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Запись экрана"
+            android:textColor="#FFFFFF"
+            android:textSize="26sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:text="Качественная запись видео с плавающим мини-меню"
+            android:textColor="#9CA3AF"
+            android:textSize="13sp" />
+
+        <Button
+            android:id="@+id/btnOverlayMenu"
+            android:layout_width="match_parent"
+            android:layout_height="54dp"
+            android:layout_marginTop="20dp"
+            android:backgroundTint="#F43F5E"
+            android:text="Выдать права и добавить меню на экран"
+            android:textAllCaps="false"
+            android:textColor="#FFFFFF"
+            android:textSize="15sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:id="@+id/tvPermStatus"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:text=""
+            android:textColor="#9CA3AF"
+            android:textSize="12sp" />
+
+        <LinearLayout
+            android:id="@+id/settingsSection"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="18dp"
+            android:background="@drawable/bg_glass_card"
+            android:orientation="vertical"
+            android:padding="18dp">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Настройки"
+                android:textColor="#FFFFFF"
+                android:textSize="18sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="14dp"
+                android:text="Качество"
+                android:textColor="#D1D5DB"
+                android:textSize="13sp" />
+
+            <RadioGroup
+                android:id="@+id/rgQuality"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp">
+                <RadioButton android:id="@+id/rbQualNative" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Максимальное (родное, 20 Мбит/с)" android:textColor="#F3F4F6" />
+                <RadioButton android:id="@+id/rbQual1080" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="1080p Full HD (16 Мбит/с)" android:textColor="#F3F4F6" />
+                <RadioButton android:id="@+id/rbQual720" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="720p HD (8 Мбит/с)" android:textColor="#F3F4F6" />
+            </RadioGroup>
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:text="ФПС (частота кадров)"
+                android:textColor="#D1D5DB"
+                android:textSize="13sp" />
+
+            <RadioGroup
+                android:id="@+id/rgFps"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:layout_marginTop="4dp">
+                <RadioButton android:id="@+id/rbFps60" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="60 FPS" android:textColor="#F3F4F6" android:layout_marginEnd="16dp" />
+                <RadioButton android:id="@+id/rbFps30" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="30 FPS" android:textColor="#F3F4F6" />
+            </RadioGroup>
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:text="Формат видео"
+                android:textColor="#D1D5DB"
+                android:textSize="13sp" />
+
+            <RadioGroup
+                android:id="@+id/rgFormat"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp">
+                <RadioButton android:id="@+id/rbFmtH264" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="MP4 (H.264 — стандартный)" android:textColor="#F3F4F6" />
+                <RadioButton android:id="@+id/rbFmtHevc" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="MP4 (HEVC / H.265 — меньше вес)" android:textColor="#F3F4F6" />
+            </RadioGroup>
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:text="Звук"
+                android:textColor="#D1D5DB"
+                android:textSize="13sp" />
+
+            <RadioGroup
+                android:id="@+id/rgAudio"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp">
+                <RadioButton android:id="@+id/rbAudioInternal" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Внутри телефона" android:textColor="#F3F4F6" />
+                <RadioButton android:id="@+id/rbAudioBoth" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Везде (телефон + микрофон)" android:textColor="#F3F4F6" />
+                <RadioButton android:id="@+id/rbAudioNone" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Без звука" android:textColor="#F3F4F6" />
+            </RadioGroup>
+
+            <CheckBox
+                android:id="@+id/cbHideInVideo"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:text="Скрывать мини-меню в самом видео (вернуть панель можно тапом по краю экрана или встряхиванием)"
+                android:textColor="#E5E7EB"
+                android:textSize="13sp" />
+        </LinearLayout>
+    </LinearLayout>
+</ScrollView>
